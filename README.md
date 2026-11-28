@@ -54,6 +54,12 @@ before writing this. Free for personal projects.
 4. Optionally verify first: `fastmcp inspect main.py:mcp`
 5. Deploy — live at `https://your-project-name.fastmcp.app/mcp`
 
+The app uses SQLite. If the deployment filesystem is read-only, set
+`TIMETRACK_DB_PATH` in the deployment environment to a file under a writable
+persistent mount (for example, `/data/timetrack.db` only if `/data` is mounted).
+Do not use `/tmp` for records that must survive restarts. If Horizon does not
+provide persistent storage, use an external database for durable time entries.
+
 Worth confirming directly whether the website's static routes come along with
 the deployment — Horizon is purpose-built for the MCP piece specifically. If
 not, deploying the whole app to a general host like Railway is the fallback.
