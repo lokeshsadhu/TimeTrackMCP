@@ -5,13 +5,18 @@ time: logging billable hours against projects, and summarizing them.
 """
 import os
 import sqlite3
+import tempfile
 from pathlib import Path
 
 _configured_db_path = os.environ.get("TIMETRACK_DB_PATH")
 DB_PATH = (
     Path(_configured_db_path).expanduser()
     if _configured_db_path
-    else Path(__file__).parent / "timetrack.db"
+    else (
+        Path(__file__).parent / "timetrack.db"
+        if os.name == "nt"
+        else Path(tempfile.gettempdir()) / "timetrack.db"
+    )
 )
 
 
